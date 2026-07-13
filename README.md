@@ -9,8 +9,7 @@ It helps developers manage repository improvement tasks, plan weekly GitHub cont
 After deploying using GitHub Pages, place your live demo link here:
 
 ```text
-https://your-username.github.io/commitflow-studio/
-```
+https://danishzulkafli.github.io/commitflow-studio/```
 
 ## Features
 
