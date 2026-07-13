@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>CommitFlow Studio | GitHub Contribution Planner</title>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="app-shell">
+
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">CF</div>
+        <div>
+          <h1>CommitFlow</h1>
+          <p>GitHub Growth Studio</p>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <a href="#dashboard">Dashboard</a>
+        <a href="#projects">Repositories</a>
+        <a href="#tasks">Task Board</a>
+        <a href="#calendar">Contribution Plan</a>
+        <a href="#commit">Commit Generator</a>
+        <a href="#export">Export Plan</a>
+      </nav>
+
+      <div class="sidebar-card">
+        <p class="small-label">Today Focus</p>
+        <h3 id="todayFocus">Improve README</h3>
+        <p>Make one meaningful update today to keep your GitHub active.</p>
+      </div>
+    </aside>
+
+    <main class="main">
+
+      <section class="hero" id="dashboard">
+        <div>
+          <p class="eyebrow">Developer Productivity Dashboard</p>
+          <h2>Plan better commits. Improve your repositories. Build your GitHub profile.</h2>
+          <p>
+            CommitFlow Studio helps you organize repository tasks, track improvement progress,
+            generate clean commit messages, and build a consistent GitHub contribution routine.
+          </p>
+        </div>
+
+        <div class="hero-card">
+          <p>Current GitHub Goal</p>
+          <h3>Consistent Green Contributions</h3>
+          <span>Plan • Improve • Commit • Repeat</span>
+        </div>
+      </section>
+
+      <section class="stats-grid">
+        <div class="stat-card">
+          <p>Total Repositories</p>
+          <h3 id="totalProjects">0</h3>
+        </div>
+
+        <div class="stat-card">
+          <p>Average Repo Health</p>
+          <h3 id="averageHealth">0%</h3>
+        </div>
+
+        <div class="stat-card">
+          <p>Open Tasks</p>
+          <h3 id="openTasks">0</h3>
+        </div>
+
+        <div class="stat-card">
+          <p>Planned Commits</p>
+          <h3 id="plannedCommits">0</h3>
+        </div>
+      </section>
+
+      <section class="panel" id="projects">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Repository Manager</p>
+            <h2>Your GitHub Project Improvement List</h2>
+          </div>
+          <button class="primary-btn" id="generateIdeaBtn">Generate Project Idea</button>
+        </div>
+
+        <div class="form-grid">
+          <form id="projectForm" class="form-card">
+            <h3>Add Repository</h3>
+
+            <label>
+              Repository Name
+              <input type="text" id="projectName" placeholder="Example: ai-study-planner" required />
+            </label>
+
+            <label>
+              Category
+              <select id="projectCategory">
+                <option>AI App</option>
+                <option>Web App</option>
+                <option>Portfolio Project</option>
+                <option>Productivity Tool</option>
+                <option>Data Dashboard</option>
+                <option>Learning Project</option>
+              </select>
+            </label>
+
+            <label>
+              Description
+              <textarea id="projectDescription" placeholder="Describe what this repository does..." required></textarea>
+            </label>
+
+            <div class="range-row">
+              <label>
+                UI Score
+                <input type="range" id="projectUi" min="0" max="100" value="70" />
+              </label>
+
+              <label>
+                Docs Score
+                <input type="range" id="projectDocs" min="0" max="100" value="60" />
+              </label>
+
+              <label>
+                Test Score
+                <input type="range" id="projectTests" min="0" max="100" value="40" />
+              </label>
+
+              <label>
+                Impact Score
+                <input type="range" id="projectImpact" min="0" max="100" value="75" />
+              </label>
+            </div>
+
+            <button class="primary-btn" type="submit">Add Repository</button>
+          </form>
+
+          <div class="form-card idea-box">
+            <h3>AI-Style Project Suggestion</h3>
+            <p id="ideaTitle">Click generate to create a new GitHub project idea.</p>
+            <div id="ideaTags" class="tag-row"></div>
+            <p id="ideaDescription"></p>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <input type="text" id="searchInput" placeholder="Search repositories..." />
+
+          <select id="categoryFilter">
+            <option value="All">All Categories</option>
+            <option value="AI App">AI App</option>
+            <option value="Web App">Web App</option>
+            <option value="Portfolio Project">Portfolio Project</option>
+            <option value="Productivity Tool">Productivity Tool</option>
+            <option value="Data Dashboard">Data Dashboard</option>
+            <option value="Learning Project">Learning Project</option>
+          </select>
+        </div>
+
+        <div id="projectList" class="project-list"></div>
+      </section>
+
+      <section class="panel" id="tasks">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Task Board</p>
+            <h2>Repository Improvement Tasks</h2>
+          </div>
+        </div>
+
+        <form id="taskForm" class="inline-form">
+          <select id="taskProject" required></select>
+          <input type="text" id="taskTitle" placeholder="Example: Improve README documentation" required />
+          <input type="date" id="taskDue" />
+          <select id="taskPoints">
+            <option value="1">1 point</option>
+            <option value="2">2 points</option>
+            <option value="3">3 points</option>
+            <option value="5">5 points</option>
+          </select>
+          <button class="primary-btn" type="submit">Add Task</button>
+        </form>
+
+        <div class="kanban">
+          <div class="kanban-column">
+            <h3>Backlog</h3>
+            <div id="backlogTasks" class="task-list"></div>
+          </div>
+
+          <div class="kanban-column">
+            <h3>In Progress</h3>
+            <div id="doingTasks" class="task-list"></div>
+          </div>
+
+          <div class="kanban-column">
+            <h3>Done</h3>
+            <div id="doneTasks" class="task-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="calendar">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Contribution Calendar</p>
+            <h2>56-Day GitHub Commit Planner</h2>
+          </div>
+          <button class="secondary-btn" id="resetCalendarBtn">Reset Calendar</button>
+        </div>
+
+        <p class="helper-text">
+          Click any day to increase the planned commit level. This helps you plan consistent activity before updating your GitHub repositories.
+        </p>
+
+        <div id="calendarGrid" class="calendar-grid"></div>
+
+        <div class="legend">
+          <span>Less</span>
+          <div class="legend-box level-0"></div>
+          <div class="legend-box level-1"></div>
+          <div class="legend-box level-2"></div>
+          <div class="legend-box level-3"></div>
+          <div class="legend-box level-4"></div>
+          <span>More</span>
+        </div>
+      </section>
+
+      <section class="panel" id="commit">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Commit Message Generator</p>
+            <h2>Create Clean GitHub Commit Messages</h2>
+          </div>
+        </div>
+
+        <div class="commit-grid">
+          <div class="form-card">
+            <label>
+              Commit Type
+              <select id="commitType">
+                <option value="feat">feat</option>
+                <option value="fix">fix</option>
+                <option value="docs">docs</option>
+                <option value="style">style</option>
+                <option value="refactor">refactor</option>
+                <option value="test">test</option>
+                <option value="chore">chore</option>
+              </select>
+            </label>
+
+            <label>
+              Module / Area
+              <input type="text" id="commitModule" placeholder="Example: dashboard" />
+            </label>
+
+            <label>
+              What did you improve?
+              <textarea id="commitAction" placeholder="Example: add repository health score cards"></textarea>
+            </label>
+
+            <button class="primary-btn" id="generateCommitBtn">Generate Commit Message</button>
+          </div>
+
+          <div class="form-card">
+            <h3>Generated Commit</h3>
+            <pre id="commitOutput">Your commit message will appear here.</pre>
+            <button class="secondary-btn" id="copyCommitBtn">Copy Commit</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="export">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Export</p>
+            <h2>Weekly GitHub Improvement Plan</h2>
+          </div>
+
+          <button class="primary-btn" id="generateReportBtn">Generate Report</button>
+        </div>
+
+        <textarea id="reportOutput" class="report-output" placeholder="Your report will appear here..."></textarea>
+
+        <div class="export-actions">
+          <button class="secondary-btn" id="copyReportBtn">Copy Report</button>
+          <button class="danger-btn" id="resetAppBtn">Reset App Data</button>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <p>Built with HTML, CSS and JavaScript. Designed for GitHub Pages deployment.</p>
+      </footer>
+
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
